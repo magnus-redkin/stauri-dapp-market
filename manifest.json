@@ -4,7 +4,7 @@
   "description": "Market dApp for Stauri: the coin list page.",
   "wasm": [
     {
-      "url": "https://github.com/magnus-redkin/stauri-dapps/releases/download/v0.1.3/market.wasm",
+      "url": "https://github.com/magnus-redkin/stauri-dapp-market/releases/download/v0.1.3/market.wasm",
       "hash": "996d7d8d3e99df130f39e3b56482439e9a74c633b058c32c416c24c49c27f007"
     }
   ],
@@ -24,7 +24,7 @@
       "market_list"
     ],
     "ui": {
-      "url": "https://github.com/magnus-redkin/stauri-dapps/releases/download/v0.1.3/market-ui.tar.gz",
+      "url": "https://github.com/magnus-redkin/stauri-dapp-market/releases/download/v0.1.3/market-ui.tar.gz",
       "hash": "4ea87907d3cda6772fc2418f150cc00be929bd67c8b3cdb72fd1e48ef6a71dbf"
     }
   }

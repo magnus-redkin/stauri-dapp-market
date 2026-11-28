@@ -13,7 +13,7 @@ cd "$ROOT"
 
 VERSION="$(python3 -c "import json; print(json.load(open('manifest.json'))['version'])")"
 TARGET="wasm32-unknown-unknown"
-REPO="stauri-dapps"
+REPO="stauri-dapp-market"
 WASM_NAME="market.wasm"
 UI_NAME="market-ui.tar.gz"
 MANIFEST_NAME="market-manifest.json"
@@ -48,7 +48,7 @@ import json, sys
 version, digest, wasm_name = sys.argv[1:4]
 ui_hash = sys.argv[4] if len(sys.argv) > 4 else ""
 ui_name = "market-ui.tar.gz"
-repo = sys.argv[5] if len(sys.argv) > 5 else "stauri-dapps"
+repo = sys.argv[5] if len(sys.argv) > 5 else "stauri-dapp-market"
 path = 'manifest.json'
 manifest = json.load(open(path, encoding='utf-8'))
 manifest['version'] = version
