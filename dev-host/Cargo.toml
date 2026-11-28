@@ -1,0 +1,10 @@
+[package]
+name = "market-dev-host"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+extism = "1.40"
+reqwest = { version = "0.12", features = ["blocking"] }
+tiny_http = "0.12"
+serde_json = "1"
