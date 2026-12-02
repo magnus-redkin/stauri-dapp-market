@@ -2,6 +2,8 @@
   // The Market page, as Stauri shows it today: the same six columns and the same
   // number formats. Data comes from the host at /api/market, which is the plugin's
   // `market_list` output.
+  import { call } from './bridge.js';
+
   let coins = $state([]);
   let isLoading = $state(true);
   let error = $state('');
@@ -12,18 +14,9 @@
     try {
       // Same-origin bridge: Stauri serves the module behind POST api/call. The dev host
       // implements the same endpoint, so the page is identical in both.
-      const res = await fetch('api/call', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ function: 'market_list', input: '' }),
-      });
-      const body = await res.json();
-      if (!res.ok || (body && body.error)) {
-        throw new Error(body && body.error ? body.error : `HTTP ${res.status}`);
-      }
-      coins = body;
+      coins = await call('market_list', {});
     } catch (e) {
-      error = String(e);
+      error = String(e.message ?? e);
     } finally {
       isLoading = false;
     }
